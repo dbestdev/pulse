@@ -33,6 +33,7 @@ class ExpenseListBloc extends Bloc<ExpenseListEvent, ExpenseListState> {
     ExpensesRefreshed event,
     Emitter<ExpenseListState> emit,
   ) async {
+    emit(state.copyWith(status: ExpenseListStatus.loading));
     await _load(emit);
   }
 

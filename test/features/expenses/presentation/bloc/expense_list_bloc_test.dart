@@ -62,6 +62,30 @@ void main() {
     );
   });
 
+  group('ExpensesRefreshed', () {
+    blocTest<ExpenseListBloc, ExpenseListState>(
+      'emits loading then success even when the data is unchanged',
+      setUp: () =>
+          when(() => getExpenses(any())).thenAnswer((_) async => [older]),
+      build: build,
+      seed: () => ExpenseListState(
+        status: ExpenseListStatus.success,
+        expenses: [older],
+      ),
+      act: (bloc) => bloc.add(const ExpensesRefreshed()),
+      expect: () => [
+        ExpenseListState(
+          status: ExpenseListStatus.loading,
+          expenses: [older],
+        ),
+        ExpenseListState(
+          status: ExpenseListStatus.success,
+          expenses: [older],
+        ),
+      ],
+    );
+  });
+
   group('mutations', () {
     blocTest<ExpenseListBloc, ExpenseListState>(
       'ExpenseAdded prepends and keeps the list sorted',
